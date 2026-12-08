@@ -16,4 +16,6 @@ cp skills/shotbase-capture/SKILL.md "$shotbase_skill_dir/SKILL.md"
 
 On your next Codex turn, try “Use $shotbase-capture to capture Shotbase’s Captures settings window at 1920 × 1280 and return the PNG and editable project.”
 
+For a staged scene, try “Prepare an unsent support email, capture it in Shotbase, and zoom toward the To field.”
+
 For other compatible agents, copy the `skills/shotbase-capture` folder into your client’s skills directory.

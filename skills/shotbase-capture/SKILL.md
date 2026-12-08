@@ -1,6 +1,6 @@
 ---
 name: shotbase-capture
-description: Capture a real macOS window through Shotbase MCP and deliver a local PNG and editable Shotbase project. Use for window screenshots, styled documentation images, or captures with custom canvas dimensions.
+description: Capture a real macOS window through Shotbase MCP and deliver a local PNG and editable Shotbase project. Use for window screenshots, staged documentation scenes, or captures with custom framing.
 ---
 
 # Shotbase Capture
@@ -18,6 +18,12 @@ If Shotbase reports missing Screen Recording access, direct the user to **System
 1. Call `list_windows` first. Use `bundle_id` when you know it and select the target by app and window title. If the correct window or dialog is missing, use Computer Use when available to open just the requested state. Prefer the accessibility tree when it gives enough information. Ask the user to open the window if you cannot reach it. If several windows still match, ask which to use before capturing.
 2. Use `list_presets` when the request calls for a saved look and you need its ID. Pass the matched `preset_id` to preserve the styling. Use `frame: {"width": 1920, "height": 1280}` for an exact 3:2 canvas, or use the requested pixel dimensions. Supply both dimensions as positive integers. A custom frame overrides only the preset's frame and also works on its own. For a ratio-only request, use dimensions suited to the destination and report them.
 3. After any UI setup, follow the window-controls check below and refresh `list_windows`. Call `capture_window` with the target's `window_handle` from the current MCP connection and the optional styling arguments. Keep handles within their session. If a window closes or the handle goes stale, refresh the list and resolve the target again.
+
+## Stage and frame a scene
+
+Identify the one control, field, or result the image should teach. Use Computer Use to prepare the real app state when needed. Fill only the requested fields using safe example data, and keep drafts unsent. For an email scene, put the requested address in **To** and add a short subject and example body if they help. Verify that the sender and inbox are out of frame. If Mail reports a sender or alias error, preserve the current account settings and review whether the draft can still be shown accurately.
+
+Size the source window to leave enough room for the useful controls and message without a large empty area. Release any sharing started by scene setup before the MCP takes the final image. When the connected build advertises `zoom`, use the existing editor transform in `capture_window`. For example, `zoom: {"scale": 1.1, "anchor_x": 0.17, "anchor_y": 0.10}` emphasizes a target near the upper-left. Measure the anchor in source-window coordinates normalized from the top-left. Keep the approved canvas and padding setting, then check the visible wallpaper and window edges in the PNG. The MCP renders the transform and saves it in the editable project without opening the editor.
 
 ## Preserve native window controls
 
