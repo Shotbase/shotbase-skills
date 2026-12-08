@@ -23,11 +23,7 @@ If Shotbase reports missing Screen Recording access, direct the user to **System
 
 Identify the one control, field, or result the image should teach. Use Computer Use to prepare the real app state when needed. Fill only the requested fields using safe example data, and keep drafts unsent. For an email scene, put the requested address in **To** and add a short subject and example body if they help. Verify that the sender and inbox are out of frame. If Mail reports a sender or alias error, preserve the current account settings and review whether the draft can still be shown accurately.
 
-Size the source window to leave enough room for the useful controls without a large empty area. Release any sharing started by scene setup before the MCP takes the final image.
-
-- Use the rule of thirds by default. Put the key label, field, or control near a thirds intersection in the **exported canvas**. Check at the size readers will see. For a single address or short label, start by giving it about a quarter to a third of the image width. Adjust for legibility and the context the reader needs.
-- Aim for even visible wallpaper margins, especially when presenting a window as a floating card. Keep the approved canvas and padding setting. Measure the margins in the finished image, since scaling an entire window can eat into the padding or clip the controls.
-- If the connected build advertises `crop`, crop unused source pixels before the canvas is framed to enlarge the subject while preserving margins. Crop bounds use top-left source pixels. Use `zoom` with a normalized source anchor when that better suits the composition. Avoid cropping through labels, glyphs, or controls. Both adjustments stay editable in the Shotbase project without opening the editor.
+Size the source window to leave enough room for the useful controls and message without a large empty area. Release any sharing started by scene setup before the MCP takes the final image. When the connected build advertises `zoom`, use the existing editor transform in `capture_window`. For example, `zoom: {"scale": 1.1, "anchor_x": 0.17, "anchor_y": 0.10}` emphasizes a target near the upper-left. Measure the anchor in source-window coordinates normalized from the top-left. Keep the approved canvas and padding setting, then check the visible wallpaper and window edges in the PNG. The MCP renders the transform and saves it in the editable project without opening the editor.
 
 ## Preserve native window controls
 
