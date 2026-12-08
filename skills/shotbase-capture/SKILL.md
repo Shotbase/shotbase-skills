@@ -1,0 +1,32 @@
+---
+name: shotbase-capture
+description: Capture a real macOS window through Shotbase MCP and deliver a local PNG and editable Shotbase project. Use for window screenshots, styled documentation images, or captures with custom canvas dimensions.
+---
+
+# Shotbase Capture
+
+Use the connected local Shotbase MCP. If its tools are unavailable, check whether the installed build supports MCP and help the user connect it. For Codex with that build installed in Applications, the setup command is:
+
+```sh
+codex mcp add shotbase -- /Applications/Shotbase.app/Contents/MacOS/Shotbase --mcp
+```
+
+If Shotbase reports missing Screen Recording access, direct the user to **System Settings → Privacy & Security → Screen & System Audio Recording**, then reconnect after they grant access.
+
+## Capture the requested window
+
+1. Call `list_windows` first. Use `bundle_id` when you know it and select the target by app and window title. If the correct window or dialog is missing, use Computer Use when available to open just the requested state. Prefer the accessibility tree when it gives enough information. Ask the user to open the window if you cannot reach it. If several windows still match, ask which to use before capturing.
+2. Use `list_presets` when the request calls for a saved look and you need its ID. Pass the matched `preset_id` to preserve the styling. Use `frame: {"width": 1920, "height": 1280}` for an exact 3:2 canvas, or use the requested pixel dimensions. Supply both dimensions as positive integers. A custom frame overrides only the preset's frame and also works on its own. For a ratio-only request, use dimensions suited to the destination and report them.
+3. After any UI setup, follow the window-controls check below and refresh `list_windows`. Call `capture_window` with the target's `window_handle` from the current MCP connection and the optional styling arguments. Keep handles within their session. If a window closes or the handle goes stale, refresh the list and resolve the target again.
+
+## Preserve native window controls
+
+When Computer Use starts sharing the window, release **that session** via the client's supported action before capture, leaving the target open. If the client cannot release it and the badge matters, ask the user to end the relevant sharing session and leave the window open. Leave other sharing sessions and macOS privacy settings in place.
+
+Inspect the PNG for the app's own controls. An inactive gray close button is normal. If the active red button is required, keep the target window focused until capture. If a sharing badge replaced the controls, retry once after the sharing state changes. If the badge persists, report it and keep the result as a draft when clean window controls are required.
+
+## Review and hand off
+
+- Check the actual PNG and project paths, the pixel dimensions, and the visible window state. If you cannot inspect the image, say what you verified.
+- For Guide images, follow the brief and current media style guide. Use the approved wallpaper, visible padding, a soft shadow, and real UI with its exact labels. Use synthetic or blank data. If the brief calls for a Wedge pointer or annotation, use a supported editing tool within the requested workflow. Flag the gap if none is available.
+- Return the PNG path, editable `.shotbase` path, dimensions, and any relevant exception. Provide concise alt text for Guide images. Keep files local unless the user asks for an external handoff. Keep updates brief and group any questions that block capture.
