@@ -2,6 +2,18 @@
 
 The [Shotbase Capture skill](skills/shotbase-capture/SKILL.md) helps compatible agents capture a macOS window through Shotbase MCP and return a PNG and an editable Shotbase project.
 
-For local testing, use a Shotbase build with MCP support and copy the `skills/shotbase-capture` folder into your agent's skills directory. The skill includes the Codex setup command.
+## Install locally in Codex
 
-Try asking your agent to capture a specific app window at 1920 × 1280 and return the PNG and editable project.
+Use a Shotbase build with local MCP support. If your client is not connected yet, follow the setup in the skill.
+
+From this repository, copy the skill into your Codex skills directory.
+
+```sh
+shotbase_skill_dir="${CODEX_HOME:-$HOME/.codex}/skills/shotbase-capture"
+mkdir -p "$shotbase_skill_dir"
+cp skills/shotbase-capture/SKILL.md "$shotbase_skill_dir/SKILL.md"
+```
+
+On your next Codex turn, try “Use $shotbase-capture to capture Shotbase’s Captures settings window at 1920 × 1280 and return the PNG and editable project.”
+
+For other compatible agents, copy the `skills/shotbase-capture` folder into your client’s skills directory.

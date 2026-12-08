@@ -21,12 +21,12 @@ If Shotbase reports missing Screen Recording access, direct the user to **System
 
 ## Preserve native window controls
 
-When Computer Use starts sharing the window, release **that session** via the client's supported action before capture, leaving the target open. If the client cannot release it and the badge matters, ask the user to end the relevant sharing session and leave the window open. Leave other sharing sessions and macOS privacy settings in place.
+When Computer Use starts sharing the window, release **that session** via the client's supported action before capture, leaving the target open. If the client cannot release it and the badge matters, ask the user to end the relevant sharing session and leave the window open. Leave other sharing sessions and macOS privacy settings in place. A completed Computer Use activity does not by itself confirm that sharing has stopped. Verify the exported window controls.
 
 Inspect the PNG for the app's own controls. An inactive gray close button is normal. If the active red button is required, keep the target window focused until capture. If a sharing badge replaced the controls, retry once after the sharing state changes. If the badge persists, report it and keep the result as a draft when clean window controls are required.
 
 ## Review and hand off
 
 - Check the actual PNG and project paths, the pixel dimensions, and the visible window state. If you cannot inspect the image, say what you verified.
-- For Guide images, follow the brief and current media style guide. Use the approved wallpaper, visible padding, a soft shadow, and real UI with its exact labels. Use synthetic or blank data. If the brief calls for a Wedge pointer or annotation, use a supported editing tool within the requested workflow. Flag the gap if none is available.
+- For Guide images, follow the brief and current media style guide. Use the approved wallpaper, visible padding, a soft shadow, and real UI with its exact labels. Use synthetic or blank data. If the brief requires a demo account, confirm that a suitable demo window can be prepared before opening a personal inbox or workspace. Keep that asset pending if the required fixture is unavailable. For skill testing, choose another Guide brief that can be captured safely and report the substitution. If the brief calls for a Wedge pointer or annotation, use a supported editing tool within the requested workflow. Flag the gap if none is available.
 - Return the PNG path, editable `.shotbase` path, dimensions, and any relevant exception. Provide concise alt text for Guide images. Keep files local unless the user asks for an external handoff. Keep updates brief and group any questions that block capture.
