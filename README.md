@@ -1,21 +1,20 @@
 # Shotbase Skills
 
-The [Shotbase Capture skill](skills/shotbase-capture/SKILL.md) helps compatible agents capture a macOS window through Shotbase MCP and return a PNG and an editable Shotbase project.
+- [Shotbase Capture](skills/shotbase-capture/SKILL.md) uses local Shotbase MCP to capture and reframe macOS windows, with an editable project and a PNG.
+- [Shotbase Guide Stills](skills/shotbase-guide-stills/SKILL.md) stages, frames, and visually reviews instructional screenshots. It uses Shotbase Capture for the MCP workflow.
 
 ## Install locally in Codex
 
-Use a Shotbase build with local MCP support. If your client is not connected yet, follow the setup in the skill.
+Use a Shotbase build with local MCP support. Follow the connection steps in Shotbase Capture to set it up.
 
-From this repository, copy the skill into your Codex skills directory.
+From this repository, copy both folders into your Codex skills directory. Other skills-compatible clients use the same two folders in their own skill directories.
 
 ```sh
-shotbase_skill_dir="${CODEX_HOME:-$HOME/.codex}/skills/shotbase-capture"
-mkdir -p "$shotbase_skill_dir"
-cp skills/shotbase-capture/SKILL.md "$shotbase_skill_dir/SKILL.md"
+shotbase_skills_dir="${CODEX_HOME:-$HOME/.codex}/skills"
+mkdir -p "$shotbase_skills_dir"
+cp -R skills/shotbase-capture skills/shotbase-guide-stills "$shotbase_skills_dir/"
 ```
 
-On your next Codex turn, try “Use $shotbase-capture to capture Shotbase’s Captures settings window at 1920 × 1280 and return the PNG and editable project.”
+For an ordinary window capture, try “Use $shotbase-capture to capture Shotbase’s Captures settings and return the PNG and project.”
 
-For a staged scene, try “Prepare an unsent support email, capture it in Shotbase, and zoom toward the To field.”
-
-For other compatible agents, copy the `skills/shotbase-capture` folder into your client’s skills directory.
+For a Guide image, try “Use $shotbase-guide-stills to stage and frame an Annotation Layers still focused on Bring Forward.”
