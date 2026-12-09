@@ -1,11 +1,11 @@
 ---
 name: shotbase-capture
-description: Capture or reframe a real macOS window through local Shotbase MCP and deliver an editable Shotbase project and PNG. Use for window snapshots, foreground menus, custom canvas sizes, crops, or editable callouts. For Shotbase Guide stills, also load shotbase-guide-stills.
+description: Capture or reframe a real macOS window through local Shotbase MCP and deliver an editable Shotbase project and PNG. Use for window snapshots, foreground menus, custom canvas sizes, crops, or editable callouts. For Shotbase Guide stills, also load shotbase-presentation.
 ---
 
 # Shotbase Capture
 
-For Shotbase Guide stills or product documentation screenshots, load [shotbase-guide-stills](../shotbase-guide-stills/SKILL.md) before staging or reframing. Use this file for the MCP workflow.
+For Shotbase Guide stills or product documentation screenshots, load [shotbase-presentation](../shotbase-presentation/SKILL.md) before staging or reframing. Use this file for the MCP workflow.
 
 Use the connected local Shotbase MCP. If its tools are unavailable, check whether the installed build supports MCP and help the user connect it. For Codex with that build installed in Applications, the setup command is:
 
