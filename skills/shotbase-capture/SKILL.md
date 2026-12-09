@@ -25,6 +25,12 @@ Identify the one control, field, or result the image should teach. Use Computer 
 
 Size the source window to leave enough room for the useful controls and message without a large empty area. Release any sharing started by scene setup before the MCP takes the final image. When the connected build advertises `zoom`, use the existing editor transform in `capture_window`. For example, `zoom: {"scale": 1.1, "anchor_x": 0.17, "anchor_y": 0.10}` emphasizes a target near the upper-left. Measure the anchor in source-window coordinates normalized from the top-left. Keep the approved canvas and padding setting, then check the visible wallpaper and window edges in the PNG. The MCP renders the transform and saves it in the editable project without opening the editor.
 
+For a detail shot, aim for the relevant control, field, or group and its immediate context to occupy about two thirds of the usable width. Treat this as a framing target and keep enough surrounding UI to orient the reader. Place the Wedge tip against a clear edge of the target. Keep the pointer body and its shadow clear of the subject and all readable text. Give the pointer enough size to read at the final display size and use a soft, restrained shadow.
+
+## Clean up staged scenes
+
+Track which tabs, windows, and temporary UI states you open for the shot. Once you have verified the capture, close the tabs and windows you opened and restore temporary settings you changed for staging, unless the user asks to keep them. Leave tabs and windows that were already open in place. If a staged window contains a draft or an unexpected save prompt, preserve any user work and verify the window before dismissing it.
+
 ## Preserve native window controls
 
 When Computer Use starts sharing the window, release **that session** via the client's supported action before capture, leaving the target open. If the client cannot release it and the badge matters, ask the user to end the relevant sharing session and leave the window open. Leave other sharing sessions and macOS privacy settings in place. A completed Computer Use activity does not by itself confirm that sharing has stopped. Verify the exported window controls.
