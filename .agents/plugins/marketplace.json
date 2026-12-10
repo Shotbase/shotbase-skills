@@ -1,0 +1,15 @@
+{
+  "name": "shotbase",
+  "interface": {
+    "displayName": "Shotbase"
+  },
+  "plugins": [
+    {
+      "name": "shotbase",
+      "source": {
+        "source": "local",
+        "path": "./"
+      }
+    }
+  ]
+}

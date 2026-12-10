@@ -1,0 +1,10 @@
+#!/bin/sh
+set -eu
+
+shotbase='/Applications/Shotbase.app/Contents/MacOS/Shotbase'
+if [ ! -x "$shotbase" ]; then
+    printf '%s\n' 'Install Shotbase with MCP support in /Applications, then reconnect the Shotbase MCP.' >&2
+    exit 127
+fi
+
+exec "$shotbase" "$@"

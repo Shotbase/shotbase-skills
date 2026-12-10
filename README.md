@@ -1,27 +1,38 @@
 # Shotbase Skills
 
+Use Shotbase from an agent running on your Mac to capture a window, edit an existing project, or review and share a recording. The plugin connects the local MCP and includes three skills.
+
 - [Shotbase Capture](skills/shotbase-capture/SKILL.md) captures and reframes macOS windows with an editable project and a PNG.
 - [Shotbase Presentation](skills/shotbase-presentation/SKILL.md) helps stage, frame, and review instructional screenshots.
 - [Shotbase Recording](skills/shotbase-recording/SKILL.md) records, finds, edits, reviews, exports, and shares recordings through the local app.
 
 ## Before connecting
 
-Use a signed Shotbase build with MCP support installed in Applications. Open Shotbase before browsing Base, editing, exporting, or sharing. Select the intended account in Shotbase before a share test. macOS Screen & System Audio Recording permission is required for capture. Reconnect MCP after granting it.
+Install a signed Shotbase build with MCP support in `/Applications`. Open Shotbase before browsing Base, editing, exporting, or sharing. For window capture or recording, enable Shotbase in **System Settings → Privacy & Security → Screen & System Audio Recording**, then reconnect the MCP server so it starts with the updated permission. To share, sign in to the intended account in Shotbase.
 
-The plugin starts `/Applications/Shotbase.app/Contents/MacOS/Shotbase --mcp`. For a separate local build, supply its signed executable path when adding the MCP server manually. The local process runs on the Mac that has the app and recording permission.
+The plugin runs on the Mac that has Shotbase and recording permission. To test a separate Dev build, use a temporary configuration that points to its signed executable.
 
 ## Codex
 
-Register the stdio server with `codex mcp add shotbase -- /Applications/Shotbase.app/Contents/MacOS/Shotbase --mcp`. Copy the three skill folders from this repo to your Codex skills directory. The root manifest also supports local Agent Plugins installation on clients with a local plugin source.
+From the cloned skills repo, run:
+
+```sh
+codex plugin marketplace add .
+codex plugin add shotbase@shotbase
+```
+
+Start a new local Codex session and check `/mcp` for Shotbase. To register just the tools, use `codex mcp add shotbase -- /Applications/Shotbase.app/Contents/MacOS/Shotbase --mcp`.
 
 ## Claude Code
 
-Start a local session with `claude --plugin-dir /absolute/path/to/shotbase-skills`. The plugin includes the skills and their Shotbase server. Check `/mcp` to confirm that the server connected.
+From the cloned skills repo, start a local session with `claude --plugin-dir "$PWD"`. Check `/mcp` for the Shotbase connection.
 
 ## Grok Build
 
-Use the repo folder as a local Agent Plugins package. In Grok Build, add it from the plugin manager. To connect the MCP server manually, use a command server in the Agents Window with the executable and arguments in `mcp.json`, or configure the same stdio command under `[mcp_servers.shotbase]` in the Terminal UI.
+In the Agents Window, open **Customize → Plugins → Add → From Local Repository** and choose the skills repo. Use a Git checkout with a commit so Grok Build can resolve the plugin version. Start a new local agent session and check that Shotbase appears under MCP. To connect just the tools, add a command server for `/Applications/Shotbase.app/Contents/MacOS/Shotbase` with `--mcp` as its argument.
 
 ## Verify the workflow
 
-Try “Find my latest Calculator recording, show a frame at 1 second, trim the end, and export an MP4.” Confirm the client has `list_captures`, `edit_project`, `review_project`, and `export_project`, and check the returned project and export locally. When creating a new recording, the client can use its own Mac interaction tools where available. To verify sharing, use a synthetic test capture on your approved account.
+Open Calculator and ask: “Use Shotbase to record just the Calculator window, show me a frame, trim the end, and export an MP4 with the project’s saved appearance.” The agent should return an editable `.shotbase` project and an MP4. Export dimensions can change while the saved padding stays in effect. Supply a padding override when the export needs different padding.
+
+To test the share flow, ask the agent to create a Shotbase link for a synthetic recording. Confirm the signed-in account before sharing. Anyone with the link can view it. To revise the video, ask the agent to update that same link after saving the edit.

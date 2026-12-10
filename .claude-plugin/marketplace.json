@@ -1,0 +1,14 @@
+{
+  "name": "shotbase",
+  "owner": {
+    "name": "Shotbase"
+  },
+  "plugins": [
+    {
+      "name": "shotbase",
+      "description": "Capture and edit macOS screenshots and recordings with the local Shotbase app.",
+      "source": "./"
+    }
+  ],
+  "description": "Local tools and skills for capturing, editing, and sharing with Shotbase."
+}

@@ -2,6 +2,16 @@
   "name": "shotbase",
   "version": "0.1.0",
   "description": "Capture and edit macOS screenshots and recordings with the local Shotbase app.",
-  "author": { "name": "Shotbase" },
-  "mcpServers": "./mcp.json"
+  "author": {
+    "name": "Shotbase"
+  },
+  "mcpServers": {
+    "shotbase": {
+      "type": "stdio",
+      "command": "${CLAUDE_PLUGIN_ROOT}/bin/shotbase-mcp",
+      "args": [
+        "--mcp"
+      ]
+    }
+  }
 }
