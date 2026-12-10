@@ -1,0 +1,7 @@
+{
+  "name": "shotbase",
+  "version": "0.1.0",
+  "description": "Capture and edit macOS screenshots and recordings with the local Shotbase app.",
+  "author": { "name": "Shotbase" },
+  "mcpServers": "./mcp.json"
+}

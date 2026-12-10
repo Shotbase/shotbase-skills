@@ -1,0 +1,9 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "shotbase",
+  "version": "0.1.0",
+  "description": "Capture and edit macOS screenshots and recordings with the local Shotbase app.",
+  "author": {
+    "name": "Shotbase"
+  }
+}
