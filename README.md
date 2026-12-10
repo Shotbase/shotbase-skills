@@ -25,11 +25,15 @@ Start a new local Codex session and check `/mcp` for Shotbase. To register just 
 
 ## Claude Code
 
+Sign in to Claude Code before testing. The Code tab in Claude Desktop requires an account with Code access. The [Claude Code authentication](https://code.claude.com/docs/en/authentication) also describes how to connect an Anthropic Console account.
+
 From the cloned skills repo, start a local session with `claude --plugin-dir "$PWD"`. Check `/mcp` for the Shotbase connection.
 
 ## Grok Build
 
-In the Agents Window, open **Customize → Plugins → Add → From Local Repository** and choose the skills repo. Use a Git checkout with a commit so Grok Build can resolve the plugin version. Start a new local agent session and check that Shotbase appears under MCP. To connect just the tools, add a command server for `/Applications/Shotbase.app/Contents/MacOS/Shotbase` with `--mcp` as its argument.
+In the Agents Window, open **Customize → Plugins → Add → From Local Repository** and choose the skills repo. Use a Git checkout with a commit so Grok Build can resolve the plugin version. In **Customize → MCPs**, wait for the Shotbase connection to load its tools, then start a new local agent session. To connect just the tools, add a command server for `/Applications/Shotbase.app/Contents/MacOS/Shotbase` with `--mcp` as its argument.
+
+If Grok Build reports a screen recording permission error with Shotbase already enabled, check whether **Grok Build** is enabled in **System Settings → Privacy & Security → Screen & System Audio Recording**. Add the installed Grok Build app if it’s missing, then quit and reopen Grok Build before retrying.
 
 ## Verify the workflow
 
