@@ -8,7 +8,7 @@ Use Shotbase from an agent running on your Mac to capture a window, edit an exis
 
 ## Before connecting
 
-Install a signed Shotbase build with MCP support in `/Applications`. Open Shotbase before browsing Base, editing, exporting, or sharing. For window capture or recording, enable Shotbase in **System Settings → Privacy & Security → Screen & System Audio Recording**, then reconnect the MCP server so it starts with the updated permission. To share, sign in to the intended account in Shotbase.
+Install a signed Shotbase build with MCP support in `/Applications`. Open Shotbase before browsing Base, editing, exporting, or sharing. For window capture or recording, check **System Settings → Privacy & Security → Screen & System Audio Recording**. macOS can attribute capture to the agent that launched Shotbase. If the agent reports a permission error with Shotbase already enabled, check the client or its local runtime, then restart the client and reconnect the MCP. To share, sign in to the intended account in Shotbase.
 
 The plugin runs on the Mac that has Shotbase and recording permission. To test a separate Dev build, use a temporary configuration that points to its signed executable.
 
@@ -29,11 +29,45 @@ Sign in to Claude Code before testing. The Code tab in Claude Desktop requires a
 
 From the cloned skills repo, start a local session with `claude --plugin-dir "$PWD"`. Check `/mcp` for the Shotbase connection.
 
+When using the Code tab in Claude Desktop, select **This computer**. If the window-listing call reports a recording permission error, macOS may require access for the local Claude Code runtime even when Claude Desktop already has access.
+
+## Claude Desktop Chat
+
+In **Settings → Desktop app → Extensions → Advanced settings**, choose **Install Extension** and open the Shotbase `.mcpb`. Start a new Chat conversation and check that Shotbase is available. The extension runs the signed Shotbase app from `/Applications`.
+
+To package it from this checkout, run the following from the repository root:
+
+```sh
+bundle_stage=$(mktemp -d)
+install -d "$bundle_stage/bin"
+cp claude-desktop/manifest.json "$bundle_stage/manifest.json"
+install -m 755 bin/shotbase-mcp "$bundle_stage/bin/shotbase-mcp"
+npx --yes @anthropic-ai/mcpb@2.1.2 pack "$bundle_stage" "$PWD/shotbase.mcpb"
+```
+
 ## Grok Build
 
 In the Agents Window, open **Customize → Plugins → Add → From Local Repository** and choose the skills repo. Use a Git checkout with a commit so Grok Build can resolve the plugin version. In **Customize → MCPs**, wait for the Shotbase connection to load its tools, then start a new local agent session. To connect just the tools, add a command server for `/Applications/Shotbase.app/Contents/MacOS/Shotbase` with `--mcp` as its argument.
 
 If Grok Build reports a screen recording permission error with Shotbase already enabled, check whether **Grok Build** is enabled in **System Settings → Privacy & Security → Screen & System Audio Recording**. Add the installed Grok Build app if it’s missing, then quit and reopen Grok Build before retrying.
+
+## VS Code with GitHub Copilot
+
+Open a local folder and select **Copilot** in Chat. Use **Open Customizations → MCP Servers** to add a command server for `/Applications/Shotbase.app/Contents/MacOS/Shotbase` with `--mcp` as its argument. Use the `shotbase` server name. The Copilot harness also accepts this `.mcp.json` at the root of a local workspace:
+
+```json
+{
+  "mcpServers": {
+    "shotbase": {
+      "type": "stdio",
+      "command": "/Applications/Shotbase.app/Contents/MacOS/Shotbase",
+      "args": ["--mcp"]
+    }
+  }
+}
+```
+
+If Copilot reports that a managed policy blocks the server, ask the workspace administrator to allow the Shotbase server. Confirm the connection in a local Copilot session before running a capture.
 
 ## Verify the workflow
 

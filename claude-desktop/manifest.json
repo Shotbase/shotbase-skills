@@ -1,0 +1,21 @@
+{
+  "manifest_version": "0.3",
+  "name": "shotbase",
+  "display_name": "Shotbase",
+  "version": "0.1.0",
+  "description": "Capture and edit macOS screenshots and recordings with the installed Shotbase app.",
+  "author": {
+    "name": "Shotbase"
+  },
+  "server": {
+    "type": "binary",
+    "entry_point": "bin/shotbase-mcp",
+    "mcp_config": {
+      "command": "/bin/sh",
+      "args": ["${__dirname}/bin/shotbase-mcp", "--mcp"]
+    }
+  },
+  "compatibility": {
+    "platforms": ["darwin"]
+  }
+}
