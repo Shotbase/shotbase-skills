@@ -67,7 +67,9 @@ Open a local folder and select **Copilot** in Chat. Use **Open Customizations â†
 }
 ```
 
-If Copilot reports that a managed policy blocks the server, ask the workspace administrator to allow the Shotbase server. Confirm the connection in a local Copilot session before running a capture.
+If Copilot reports a managed policy block after sign-in, run **Developer: Policy Diagnostics** in the Command Palette. If it shows no active managed MCP restriction, run **Developer: Sync Account Policy**, then **Developer: Reload Window** and start a fresh local Copilot chat. If an active restriction blocks Shotbase, ask the policy administrator to allow the Shotbase server.
+
+Test `list_frame_presets` first. Once that succeeds, test `list_windows` on the intended app. If macOS denies window listing, check **Screen & System Audio Recording** for Visual Studio Code itself, then quit and reopen VS Code after any permission change.
 
 ## Verify the workflow
 
