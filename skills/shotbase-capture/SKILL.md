@@ -1,11 +1,11 @@
 ---
 name: shotbase-capture
-description: Capture or reframe a real macOS window through local Shotbase MCP and deliver an editable Shotbase project and PNG. Use for window snapshots, foreground menus, custom canvas sizes, crops, or editable callouts. For Shotbase Guide stills, also load shotbase-presentation.
+description: Capture a public webpage or Mac window, find an earlier Shotbase still, or edit and review a screenshot. Use for foreground menus, custom frames, crops, annotations, PNGs, and editable projects.
 ---
 
 # Shotbase Capture
 
-For Shotbase Guide stills or product documentation screenshots, load [shotbase-presentation](../shotbase-presentation/SKILL.md) before staging or reframing. Use this file for the MCP workflow.
+For instructional or presentation screenshots, load [shotbase-presentation](../shotbase-presentation/SKILL.md) before staging or reframing.
 
 Use the connected local Shotbase MCP. If its tools are unavailable, check whether the installed build supports MCP and help the user connect it. For Codex with that build installed in Applications, the setup command is:
 
@@ -14,6 +14,12 @@ codex mcp add shotbase -- /Applications/Shotbase.app/Contents/MacOS/Shotbase --m
 ```
 
 If Shotbase reports missing Screen Recording access, direct the user to **System Settings → Privacy & Security → Screen & System Audio Recording**, then reconnect after they grant access.
+
+## Choose the source
+
+- For one viewport of a public page, call `capture_webpage` with `url`, `viewport_width`, and `viewport_height` in whole pixels. The provider receives the URL. Keep signed URLs, localhost, internal pages, and signed-in sessions local by capturing the open browser window. For a walkthrough, use [shotbase-recording](../shotbase-recording/SKILL.md).
+- For an existing still, use `list_captures` with a distinctive search term. It searches Base and saved projects in this output directory. Resolve ambiguous matches with the user. Reopen by `project_path` across sessions.
+- Before changing a saved project, keep Shotbase running and close its editor after preserving pending work. Use `inspect_project`, then `edit_project` with its revision as `expected_revision`, a fresh UUID as `request_id`, and ordered operations. Reuse that UUID only for an identical retry. On conflict, inspect again. Use `undo_project_edit` with the latest revision to restore the previous local edit once.
 
 ## Capture the requested window
 
@@ -40,4 +46,4 @@ Inspect the PNG for the app's own controls. An inactive gray close button is nor
 
 ## Verify and hand off
 
-Open the actual rendered PNG and verify the requested contents and dimensions. Confirm the editable Shotbase project exists and corresponds to the PNG. Return both paths, the dimensions, and any deviation from the brief. If an exact state could not be captured, label the result as a draft. Keep files local unless the user asks for an external handoff.
+Call `review_project` with the saved path and revision, omitting `timestamps_ms` for stills. Check the preview and verify the final exported PNG at its requested dimensions. Return the PNG and project paths, dimensions, and any deviation from the brief. Label incomplete results as drafts. Keep files local unless the user asks to share. For link lookup or publication follow [the sharing checks](../shotbase-recording/SKILL.md#deliver).

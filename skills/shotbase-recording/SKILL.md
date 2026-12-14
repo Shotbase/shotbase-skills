@@ -10,16 +10,21 @@ Use the signed Shotbase app and its local MCP. Check which tools the current cli
 ## Record or find a take
 
 - For an existing recording, call `list_captures` with `kind: "screen_recording"` and the user's search term when available. Resolve ambiguous matches before editing or sharing.
-- For a new take, discover the requested window or display. Start that target with `start_recording`. Use the saved capture defaults unless the user requests overrides.
+- Discover the requested window or display. Start the window, area or display with `start_recording`. Use saved defaults unless the user requests overrides. The default stop limit is 120 seconds and the maximum is 600. A stationary take needs no interaction. For a demo, agree on who performs the actions. The recorder itself cannot operate the target.
 - If the host can act on the target, report actual successful clicks with `record_cursor_clicks`. Use timestamps from the Mac's clock and coordinates normalized to the recording's top left. The host supplies the interaction. Shotbase records the pixels and synthesizes the editable cursor.
-- Stop the take on the same connection. Keep its editable project path. For a still or foreground menu, use Shotbase Capture.
+- Use `stop_recording` on the same connection. Pair the window-specific start and stop tools if using those instead. Keep the editable project path. Stop previews and `review_recording` show original media. Use `review_project` for the styled result and cursor.
 
 ## Edit and verify
 
 - Inspect the project before changing anything. Close the target editor window if it is open and keep Shotbase running. Use the inspected revision for `edit_project`. Reuse the same request ID and arguments for an identical retry. On a conflict, inspect again before deciding whether the edit still applies.
-- For spoken content, generate a transcript when microphone audio is available. Cut or correct by block ID. Use playback timestamps for timeline edits and source timestamps when identifying transcript material. Within an ordered batch, each timeline edit changes the clock for later operations.
+- On a supported Mac, use `transcribe_project` when the saved project has a microphone track. The MCP recorder can capture system audio. It has no microphone or camera selector. Imported audio alone does not establish a microphone track. Check the available tracks before promising speech or camera edits.
+- Inspect with `include_transcript` to cut or correct by block ID. Use milliseconds on the edited timeline for cuts and previews, and the original source clock for transcript material. Earlier cuts change later edit times. Clip speed supports 0.05–24× and volume ranges from 0 to 1.
 - After editing, inspect the saved revision and use `review_project` to see the key moments, including both sides of any important cut. Use preset IDs or exact dimensions for the requested exports. Keep the editable project with the result.
 
 ## Deliver
 
-Return the local preview or export and the project path. Use `share_capture` only when the user explicitly asks for a Shotbase share. Verify the signed-in owner when one is specified. To revise an existing share, use `update_shared_capture` with the same project and exact link, then check the returned revision and link.
+Return the local preview or export and project path. To undo the most recent local edit once, call `undo_project_edit` with the path and current `expected_revision`. Verify the restored project. Published media stays unchanged.
+
+1. For a link lookup, call `inspect_share` on the saved project. Return the existing link or report that none exists. Stop there.
+2. Before an explicitly requested publication, run the same check. Verify the owner, access, project ID, and that `project_revision` matches the reviewed revision. Stop on a mismatch. Anyone with the link can view it.
+3. Use `share_capture` for a new link. Supply `project_path`, `expected_owner_handle`, and `expected_revision`. For an approved replacement call `update_shared_capture` on the same project with those fields plus the exact `share_url` and published revision as `expected_share_revision`. Verify the returned URL and revision. If the result is uncertain, inspect again before retrying.

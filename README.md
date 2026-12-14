@@ -2,7 +2,7 @@
 
 Use Shotbase from an agent running on your Mac to capture a window, edit an existing project, or review and share a recording. The plugin connects the local MCP and includes three skills.
 
-- [Shotbase Capture](skills/shotbase-capture/SKILL.md) captures and reframes macOS windows with an editable project and a PNG.
+- [Shotbase Capture](skills/shotbase-capture/SKILL.md) captures public webpages or macOS windows and reviews editable screenshots. Public Web Capture sends the URL to the rendering provider. Use a local window for private pages.
 - [Shotbase Presentation](skills/shotbase-presentation/SKILL.md) helps stage, frame, and review instructional screenshots.
 - [Shotbase Recording](skills/shotbase-recording/SKILL.md) records, finds, edits, reviews, exports, and shares recordings through the local app.
 
@@ -75,4 +75,4 @@ Test `list_frame_presets` first. Once that succeeds, test `list_windows` on the 
 
 Open Calculator and ask: “Use Shotbase to record just the Calculator window, show me a frame, trim the end, and export an MP4 with the project’s saved appearance.” The agent should return an editable `.shotbase` project and an MP4. Export dimensions can change while the saved padding stays in effect. Supply a padding override when the export needs different padding.
 
-To test the share flow, ask the agent to create a Shotbase link for a synthetic recording. Confirm the signed-in account before sharing. Anyone with the link can view it. To revise the video, ask the agent to update that same link after saving the edit.
+Try “Find my Calculator recording and preview the first second.” Ask for an edit and review it before publishing. You can undo the last local MCP edit once. Ask “Does this already have a share link?” to check the account and link without publishing. To publish, explicitly request a share. Anyone with the link can view it. To revise the video, ask the agent to update that same link after reviewing the edit.
