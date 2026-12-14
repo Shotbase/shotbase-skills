@@ -1,5 +1,9 @@
 # Shotbase Skills
 
+> **Preview**
+>
+> You need a signed build of Shotbase for Mac with Model Context Protocol (MCP) support. The MCP server runs inside the Mac app. This repository provides the launcher, client configuration and skills. If your build doesn’t support MCP yet, wait for a compatible build before installing the plugin.
+
 Use Shotbase from an agent running on your Mac to capture a window, edit an existing project, or review and share a recording. The plugin connects the local MCP and includes three skills.
 
 - [Shotbase Capture](skills/shotbase-capture/SKILL.md) captures public webpages or macOS windows and reviews editable screenshots. Public Web Capture sends the URL to the rendering provider. Use a local window for private pages.
@@ -11,6 +15,13 @@ Use Shotbase from an agent running on your Mac to capture a window, edit an exis
 Install a signed Shotbase build with MCP support in `/Applications`. Open Shotbase before browsing Base, editing, exporting, or sharing. For window capture or recording, check **System Settings → Privacy & Security → Screen & System Audio Recording**. macOS can attribute capture to the agent that launched Shotbase. If the agent reports a permission error with Shotbase already enabled, check the client or its local runtime, then restart the client and reconnect the MCP. To share, sign in to the intended account in Shotbase.
 
 The plugin runs on the Mac that has Shotbase and recording permission. To test a separate Dev build, use a temporary configuration that points to its signed executable.
+
+To use the local plugin, clone the repository and follow the instructions for your assistant.
+
+```sh
+git clone https://github.com/shotbase/shotbase-skills.git
+cd shotbase-skills
+```
 
 ## Codex
 
