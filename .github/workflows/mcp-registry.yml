@@ -15,8 +15,8 @@ jobs:
           curl -fsSL https://github.com/modelcontextprotocol/registry/releases/download/v1.8.33/mcp-publisher_linux_amd64.tar.gz -o publisher.tar.gz
           echo '826bc9bcb14468966d32860c3009b1f47457ada2a07315d33e7a48efebb423d2  publisher.tar.gz' | sha256sum -c -
           tar xzf publisher.tar.gz mcp-publisher
-          curl -fsSL https://raw.githubusercontent.com/Shotbase/shotbase-skills/591d431e1b15dcf40cbda490d42c96f352925c6b/server.json -o server.json
-          echo '8470e861e77821c431f3db5bd25c7695a8806442f70a2fac54ece6012afec95a  server.json' | sha256sum -c -
+          curl -fsSL https://raw.githubusercontent.com/Shotbase/shotbase-skills/d6d18ffc2c0abb748a2cfbae834833f67c255d4c/server.json -o server.json
+          echo 'b530a553e22b218c05049e4528a033cd67e289b615a05e59a3c0a987335fb698  server.json' | sha256sum -c -
           curl -fsSL "$(jq -r '.packages[0].identifier' server.json)" -o shotbase.mcpb
           jq -r '.packages[0].fileSha256 + "  shotbase.mcpb"' server.json | sha256sum -c -
           ./mcp-publisher validate server.json
