@@ -1,8 +1,8 @@
 # Shotbase Skills
 
-> **Preview**
->
-> You need a signed build of Shotbase for Mac with Model Context Protocol (MCP) support. The MCP server runs inside the Mac app. This repository provides the launcher, client configuration and skills. If your build doesn’t support MCP yet, wait for a compatible build before installing the plugin.
+The Model Context Protocol (MCP) server runs inside Shotbase for Mac. This repository provides the launcher, client configuration and skills.
+
+**Marketplace reviewers** can use the private Shotbase 1.12.2 build 35 installer supplied for review. Check the build number in About Shotbase. The public 1.12.2 build 34 does not include the local MCP server.
 
 Use Shotbase from an agent running on your Mac to capture a window, edit an existing project, or review and share a recording. The plugin connects the local MCP and includes three skills.
 
