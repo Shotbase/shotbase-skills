@@ -1,6 +1,6 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "io.github.shotbase/shotbase",
+  "name": "io.github.Shotbase/shotbase",
   "title": "Shotbase",
   "description": "Record, edit and share Mac captures. Requires Shotbase for Mac with built-in MCP support.",
   "version": "0.1.0",
