@@ -1,0 +1,21 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.shotbase/shotbase",
+  "title": "Shotbase",
+  "description": "Record, edit and share Mac captures. Requires Shotbase for Mac with built-in MCP support.",
+  "version": "0.1.0",
+  "repository": {
+    "url": "https://github.com/Shotbase/shotbase-skills",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/Shotbase/shotbase-skills/releases/download/v0.1.0/shotbase.mcpb",
+      "fileSha256": "76a84d83a6d8c703cb5af3dd9902285d433f2f318b8980eb768cfff4168805cb",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

@@ -100,3 +100,46 @@ Open Calculator and ask: “Use Shotbase to record just the Calculator window, s
 On builds that offer `duplicate_project` and `save_to_base`, try “Make a 9:16 copy in Base, keep the original and export the copy at 1080 × 1920.” Reopen the copy to check the timeline. The MP4 is a separate deliverable. A review image is only a preview. An export access error should leave the editable project available.
 
 Try “Find my Calculator recording and preview the first second.” Ask for an edit and review it before publishing. You can undo the last local MCP edit once. Ask “Does this already have a share link?” to check the account and link without publishing. To publish, explicitly request a share. Anyone with the link can view it. To revise the video, ask the agent to update that same link after reviewing the edit.
+
+## OpenCode V1
+
+Merge this entry into the `mcp` section of your `opencode.json`, keeping any other servers. Run `opencode mcp list` to check the connection.
+
+```json
+{
+  "mcp": {
+    "shotbase": {
+      "type": "local",
+      "command": ["/Applications/Shotbase.app/Contents/MacOS/Shotbase", "--mcp"],
+      "enabled": true
+    }
+  }
+}
+```
+
+Ask OpenCode to list Shotbase frame presets. For a bug report, try “Record the Calculator window while I reproduce the bug. Show me a preview before sharing.”
+
+## Kilo Code and Cline
+
+Use the local Shotbase entry below in your client's MCP settings. Keep any existing servers and approval rules. Reconnect and ask for Shotbase's available frame presets.
+
+```json
+{
+  "mcpServers": {
+    "shotbase": {
+      "command": "/Applications/Shotbase.app/Contents/MacOS/Shotbase",
+      "args": ["--mcp"]
+    }
+  }
+}
+```
+
+## Hermes Agent
+
+Install the portable plugin from this repository with `hermes plugins install Shotbase/shotbase-skills`. Review the requested access and enable the plugin in a local Mac session. The package uses Agent Plugins v1 with three skills and one stdio MCP server.
+
+## Access and privacy
+
+The local launcher runs the installed Shotbase executable with `--mcp` for the client session. The server requires a logged-in macOS desktop. The package does not download the Mac app, store credentials or add telemetry. The app supplies the tools at runtime, so the tools available depend on the installed build.
+
+Requested actions can list open windows, capture screen contents with macOS permission, read and change Shotbase projects, and write files to your Mac. Web Capture sends the supplied URL to a rendering service. Sharing uploads media to Shotbase using the app's signed-in account. Anyone with the link can view it. Check the destination account and preview the result before asking your agent to share or replace a capture.
