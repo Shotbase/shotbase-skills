@@ -82,6 +82,17 @@ If Copilot reports a managed policy block after sign-in, run **Developer: Policy
 
 Test `list_frame_presets` first. Once that succeeds, test `list_windows` on the intended app. If macOS denies window listing, check **Screen & System Audio Recording** for Visual Studio Code itself, then quit and reopen VS Code after any permission change.
 
+## Gemini CLI
+
+With an MCP-enabled Shotbase build in Applications, run:
+
+```sh
+gemini extensions install https://github.com/Shotbase/shotbase-skills
+gemini extensions list
+```
+
+Review the extension permissions. Start a new Gemini CLI session, check `/mcp`, and ask for Shotbase's available frame presets. The extension includes all three skills.
+
 ## Verify the workflow
 
 Open Calculator and ask: “Use Shotbase to record just the Calculator window, show me a frame, trim the end, and export an MP4 with the project’s saved appearance.” The agent should return an editable `.shotbase` project and an MP4. Export dimensions can change while the saved padding stays in effect. Supply a padding override when the export needs different padding.

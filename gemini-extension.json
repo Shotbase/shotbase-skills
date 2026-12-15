@@ -1,0 +1,13 @@
+{
+  "name": "shotbase",
+  "version": "0.1.0",
+  "description": "Record a Mac app, edit screenshots and videos, and share a reviewed result with Shotbase.",
+  "mcpServers": {
+    "shotbase": {
+      "command": "/Applications/Shotbase.app/Contents/MacOS/Shotbase",
+      "args": [
+        "--mcp"
+      ]
+    }
+  }
+}
