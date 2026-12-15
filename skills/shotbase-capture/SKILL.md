@@ -44,6 +44,10 @@ If the capture needs clean native window controls, verify that the target window
 
 Inspect the PNG for the app's own controls. An inactive gray close button is normal. If the active red button is required, keep the target window focused until capture. If a sharing badge replaced the controls, retry once after the sharing state changes. If the badge persists, report it and keep the result as a draft when clean window controls are required.
 
+## Preserve editable copies
+
+Check `in_base` on `list_captures` results. For an independent version use `duplicate_project` before editing with the inspected path, `expected_revision` and a new UUID as `request_id`. Reuse identical arguments for retries. To add an existing project to Base, call `save_to_base` on its current revision. Both tools return a Base project. Verify membership, reopen the returned path with `inspect_project` and check its frame and annotations. If these tools are missing, retain the editable package and explain the limitation. Never import a flat PNG to replace a project.
+
 ## Verify and hand off
 
-Call `review_project` with the saved path and revision, omitting `timestamps_ms` for stills. Check the preview and verify the final exported PNG at its requested dimensions. Return the PNG and project paths, dimensions, and any deviation from the brief. Label incomplete results as drafts. Keep files local unless the user asks to share. For link lookup or publication follow [the sharing checks](../shotbase-recording/SKILL.md#deliver).
+Call `review_project` with the saved path and revision, omitting `timestamps_ms` for stills. Review images are for inspection only. If export is blocked, report the recovery step, preserve the project and never substitute an enlarged preview or alternate render. On success, verify the final exported PNG at its requested dimensions. Return the PNG and project paths, dimensions, and any deviation from the brief. Label incomplete results as drafts. Keep files local unless the user asks to share. For link lookup or publication follow [the sharing checks](../shotbase-recording/SKILL.md#deliver).

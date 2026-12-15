@@ -86,4 +86,6 @@ Test `list_frame_presets` first. Once that succeeds, test `list_windows` on the 
 
 Open Calculator and ask: “Use Shotbase to record just the Calculator window, show me a frame, trim the end, and export an MP4 with the project’s saved appearance.” The agent should return an editable `.shotbase` project and an MP4. Export dimensions can change while the saved padding stays in effect. Supply a padding override when the export needs different padding.
 
+On builds that offer `duplicate_project` and `save_to_base`, try “Make a 9:16 copy in Base, keep the original and export the copy at 1080 × 1920.” Reopen the copy to check the timeline. The MP4 is a separate deliverable. A review image is only a preview. An export access error should leave the editable project available.
+
 Try “Find my Calculator recording and preview the first second.” Ask for an edit and review it before publishing. You can undo the last local MCP edit once. Ask “Does this already have a share link?” to check the account and link without publishing. To publish, explicitly request a share. Anyone with the link can view it. To revise the video, ask the agent to update that same link after reviewing the edit.
