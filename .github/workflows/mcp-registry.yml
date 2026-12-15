@@ -1,0 +1,26 @@
+name: Publish Shotbase MCP launcher
+on: workflow_dispatch
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  publish:
+    if: github.repository == 'Shotbase/shotbase-skills' && github.ref == 'refs/heads/test/mcp'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verify the registry client and the released package
+        run: |
+          set -euo pipefail
+          curl -fsSL https://github.com/modelcontextprotocol/registry/releases/download/v1.8.33/mcp-publisher_linux_amd64.tar.gz -o publisher.tar.gz
+          echo '826bc9bcb14468966d32860c3009b1f47457ada2a07315d33e7a48efebb423d2  publisher.tar.gz' | sha256sum -c -
+          tar xzf publisher.tar.gz mcp-publisher
+          curl -fsSL https://raw.githubusercontent.com/Shotbase/shotbase-skills/591d431e1b15dcf40cbda490d42c96f352925c6b/server.json -o server.json
+          echo '8470e861e77821c431f3db5bd25c7695a8806442f70a2fac54ece6012afec95a  server.json' | sha256sum -c -
+          curl -fsSL "$(jq -r '.packages[0].identifier' server.json)" -o shotbase.mcpb
+          jq -r '.packages[0].fileSha256 + "  shotbase.mcpb"' server.json | sha256sum -c -
+          ./mcp-publisher validate server.json
+      - name: Publish with GitHub organization identity
+        run: |
+          ./mcp-publisher login github-oidc
+          ./mcp-publisher publish
