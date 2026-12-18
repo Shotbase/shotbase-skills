@@ -7,7 +7,9 @@ description: Capture a public webpage or Mac window, find an earlier Shotbase st
 
 For instructional or presentation screenshots, load [shotbase-presentation](../shotbase-presentation/SKILL.md) before staging or reframing.
 
-Use the connected local Shotbase MCP. If its tools are unavailable, check whether the installed build supports MCP and help the user connect it. For Codex with that build installed in Applications, the setup command is:
+Reuse the current MCP connection and keep the user’s editor open. If the matching Mac app is closed and a tool needs it, open it once. Do not start a new process per tool call.
+
+If the tools are unavailable, check whether the installed build supports MCP and help the user connect it. For Codex with Shotbase installed in Applications, use this setup command.
 
 ```sh
 codex mcp add shotbase -- /Applications/Shotbase.app/Contents/MacOS/Shotbase --mcp
@@ -18,8 +20,14 @@ If Shotbase reports missing Screen Recording access, direct the user to **System
 ## Choose the source
 
 - For one viewport of a public page, call `capture_webpage` with `url`, `viewport_width`, and `viewport_height` in whole pixels. The provider receives the URL. Keep signed URLs, localhost, internal pages, and signed-in sessions local by capturing the open browser window. For a walkthrough, use [shotbase-recording](../shotbase-recording/SKILL.md).
-- For an existing still, use `list_captures` with a distinctive search term. It searches Base and saved projects in this output directory. Resolve ambiguous matches with the user. Reopen by `project_path` across sessions.
-- Before changing a saved project, keep Shotbase running and close its editor after preserving pending work. Use `inspect_project`, then `edit_project` with its revision as `expected_revision`, a fresh UUID as `request_id`, and ordered operations. Reuse that UUID only for an identical retry. On conflict, inspect again. Use `undo_project_edit` with the latest revision to restore the previous local edit once.
+- To find a saved still by name, use `list_captures` with a distinctive search term. It searches Base and saved projects in this output directory. Resolve ambiguous matches with the user. Reopen by `project_path` across sessions.
+
+## Edit a Shotbase project
+
+- When the user means the current project, call `inspect_project` without `project_path` if the tool allows it. For a named project, pass its exact path. Clarify ambiguous targets. If the editor is busy, wait for the user’s current action to finish and inspect again.
+- Send one ordered `edit_project` batch using the returned path and revision as `project_path` and `expected_revision`. Generate a UUID for `request_id`. Reuse it only for an identical retry. On conflict, inspect again and reassess the edit.
+- When `editor_open` is true, use `review_project` on the live revision. Tell the user that ⌘Z undoes the batch and Done saves it. Leave saving to them. Before source transforms (`transform_capture`), copying, export or sharing, wait for Done and inspect the saved path again. If an older build rejects an open editor, leave the window open and explain the limitation.
+- Change only what the user requested. Keep the frame, background, padding and existing annotations unless the user asks to change them. Closed projects save automatically. Use `undo_project_edit` once with the latest saved revision to restore the previous local MCP edit.
 
 ## Capture the requested window
 
@@ -50,4 +58,4 @@ Check `in_base` on `list_captures` results. For an independent version use `dupl
 
 ## Verify and hand off
 
-Call `review_project` with the saved path and revision, omitting `timestamps_ms` for stills. Review images are for inspection only. If export is blocked, report the recovery step, preserve the project and never substitute an enlarged preview or alternate render. On success, verify the final exported PNG at its requested dimensions. Return the PNG and project paths, dimensions, and any deviation from the brief. Label incomplete results as drafts. Keep files local unless the user asks to share. For link lookup or publication follow [the sharing checks](../shotbase-recording/SKILL.md#deliver).
+Call `review_project` with the returned path and current revision, omitting `timestamps_ms` for stills. Review images are for inspection only. If export is blocked, report the recovery step, preserve the project and never substitute an enlarged preview or alternate render. On success, verify the final exported PNG at its requested dimensions. Return the PNG and project paths, dimensions, and any deviation from the brief. Label incomplete results as drafts. Keep files local unless the user asks to share. For link lookup or publication follow [the sharing checks](../shotbase-recording/SKILL.md#deliver).
