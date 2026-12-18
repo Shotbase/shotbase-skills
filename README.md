@@ -99,7 +99,9 @@ Open Calculator and ask: “Use Shotbase to record just the Calculator window, s
 
 On builds that offer `duplicate_project` and `save_to_base`, try “Make a 9:16 copy in Base, keep the original and export the copy at 1080 × 1920.” Reopen the copy to check the timeline. The MP4 is a separate deliverable. A review image is only a preview. An export access error should leave the editable project available.
 
-Try “Find my Calculator recording and preview the first second.” Ask for an edit and review it before publishing. You can undo the last local MCP edit once. Ask “Does this already have a share link?” to check the account and link without publishing. To publish, explicitly request a share. Anyone with the link can view it. To revise the video, ask the agent to update that same link after reviewing the edit.
+Try “Find my Calculator recording and preview the first second.” Ask for an edit and review it before publishing. On builds that support live editing, open a recording with captured clicks and ask “Add auto zooms to this recording.” Press ⌘Z to undo the batch or choose Done to save. For a closed project, the MCP saves automatically and can undo the latest edit once.
+
+Ask “Does this already have a share link?” to check the account and link without publishing. To publish, explicitly request a share. Anyone with the link can view it. To revise the video, ask the agent to update that same link after reviewing the edit.
 
 ## OpenCode V1
 

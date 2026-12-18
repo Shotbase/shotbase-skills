@@ -5,11 +5,11 @@ description: Record, find, edit, review, export, or explicitly share a macOS rec
 
 # Shotbase Recording
 
-Use the signed Shotbase app and its local MCP. Check which tools the current client exposes. The matching app must be running for Base, saved-project edits, exports, and sharing.
+Reuse the current MCP connection and keep the user’s editor open. If the matching Mac app is closed and a tool needs it, open it once. Do not start a new process per tool call. Check which tools the client exposes. Base, project edits, exports and sharing require the running Mac app.
 
 ## Record or find a take
 
-- For an existing recording, call `list_captures` with `kind: "screen_recording"` and the user's search term when available. Resolve ambiguous matches before editing or sharing.
+- To find a saved recording by name, call `list_captures` with `kind: "screen_recording"` and the user's search term when available. Resolve ambiguous matches before editing or sharing.
 - Discover the requested window or display. Start the window, area or display with `start_recording`. Use saved defaults unless the user requests overrides. The default stop limit is 120 seconds and the maximum is 600. A stationary take needs no interaction. For a demo, agree on who performs the actions. The recorder itself cannot operate the target.
 - If the host can act on the target, report actual successful clicks with `record_cursor_clicks`. Use timestamps from the Mac's clock and coordinates normalized to the recording's top left. The host supplies the interaction. Shotbase records the pixels and synthesizes the editable cursor.
 - Use `stop_recording` on the same connection. Pair the window-specific start and stop tools if using those instead. Keep the editable project path. Stop previews and `review_recording` show original media. Use `review_project` for the styled result and cursor.
@@ -23,10 +23,15 @@ Use the signed Shotbase app and its local MCP. Check which tools the current cli
 
 ## Edit and verify
 
-- Inspect the project before changing anything. Close the target editor window if it is open and keep Shotbase running. Use the inspected revision for `edit_project`. Reuse the same request ID and arguments for an identical retry. On a conflict, inspect again before deciding whether the edit still applies.
-- On a supported Mac, use `transcribe_project` when the saved project has a microphone track. The MCP recorder can capture system audio. It has no microphone or camera selector. Imported audio alone does not establish a microphone track. Check the available tracks before promising speech or camera edits.
+- When the user means the current project, call `inspect_project` without `project_path` if the tool allows it. For a named project, pass its exact path. Clarify ambiguous targets. If the editor is busy, wait for the user’s current action to finish and inspect again.
+- Send one ordered `edit_project` batch using the returned path and revision as `project_path` and `expected_revision`. Generate a UUID for `request_id`. Reuse it only for an identical retry. On conflict, inspect again and reassess the edit.
+- When `editor_open` is true, use `review_project` on the live revision. Tell the user that ⌘Z undoes the batch and Done saves it. Leave saving to them. Before source transforms (`transform_capture`), copying, export or sharing, wait for Done and inspect the saved path again. If an older build rejects an open editor, leave the window open and explain the limitation.
+- If inspection lacks `editor_open`, check the installed version. On 1.13.0 an effects edit can bring back excluded footage. Leave trimmed, split or retimed projects untouched on that build and explain why.
+- Preserve the cuts, speeds, zooms and appearance unless asked to change them. For auto zooms use `generate_click_zooms` without `reset`. Confirm that new zooms were actually added. If no clicks remain or existing zooms already cover them, explain why and offer a manual adjustment.
+- For a whole-video tilt use `set_editor_settings` with just the requested axes (`rotation_x`, `rotation_y` or `rotation_z`). Keep timed tilts on the requested effect.
+- For `transcribe_project` and `import_background_audio`, wait until the user has saved and closed the project. On a supported Mac, use `transcribe_project` when the saved project has a microphone track. The MCP recorder can capture system audio. It has no microphone or camera selector. Imported audio alone does not establish a microphone track. Check the available tracks before promising speech or camera edits.
 - Inspect with `include_transcript` to cut or correct by block ID. Use milliseconds on the edited timeline for cuts and previews, and the original source clock for transcript material. Earlier cuts change later edit times. Clip speed supports 0.05–24× and volume ranges from 0 to 1.
-- After editing, inspect the saved revision and use `review_project` to see the key moments, including both sides of any important cut. Use preset IDs or exact dimensions for the requested exports. Keep the editable project with the result.
+- Inspect the result. For effects-only edits, compare source ranges, speeds, duration and existing effects with the original inspection. Use `review_project` to check the changed frames and both sides of important cuts. Stop before delivery if excluded footage reappears. For exports use the requested preset or exact dimensions and keep the editable project.
 
 ## Deliver
 
@@ -34,7 +39,7 @@ For a final MP4, call `export_project` with the reviewed revision and the reques
 
 Review frames and short previews are only for inspection. If export fails, report Shotbase’s error and recovery step, keep the project and complete any requested Base save independently. Never stitch frames, upscale a preview, use another renderer or import a substitute. Retry the requested export once access is restored.
 
-To undo the most recent local edit once, call `undo_project_edit` with the path and current `expected_revision`. Verify the restored project. Published media stays unchanged.
+Closed projects save automatically. To undo the most recent saved MCP edit once, call `undo_project_edit` with the path and current saved revision. Verify the restored project. Published media stays unchanged.
 
 1. For a link lookup, call `inspect_share` on the saved project. Return the existing link or report that none exists. Stop there.
 2. Before an explicitly requested publication, run the same check. Verify the owner, access, project ID, and that `project_revision` matches the reviewed revision. Stop on a mismatch. Anyone with the link can view it.

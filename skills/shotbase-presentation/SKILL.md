@@ -7,6 +7,8 @@ description: Stage, frame, annotate, and visually review Shotbase presentation i
 
 Load [shotbase-capture](../shotbase-capture/SKILL.md) for capture, reframing, and cleanup. Start with the user’s goal, destination size, and supplied style reference. Use the requested appearance or saved preset. Preserve the native window edges where the background is visible.
 
+Apply these framing suggestions to new compositions and requested restyling. For a targeted edit to an existing project, keep the user’s styling, clips and timing intact unless the request calls for a change.
+
 ## Stage the action and its context
 
 - Write down the exact label or interaction the reader needs to notice, the app state that exposes it, and the nearby detail that will orient the reader. For Bring Forward, include the selected rectangle, overlapping arrow, and landing-page headline. Use the smallest real surface that tells that story.
