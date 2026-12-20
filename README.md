@@ -2,7 +2,7 @@
 
 The Model Context Protocol (MCP) server runs inside Shotbase for Mac. This repository provides the launcher, client configuration and skills.
 
-**Marketplace reviewers** can use the private Shotbase 1.12.2 build 35 installer supplied for review. Check the build number in About Shotbase. The public 1.12.2 build 34 does not include the local MCP server.
+Local MCP requires [Shotbase for Mac 1.13.0 (build 36)](https://github.com/notnotDudu/shotbase-releases/releases/tag/v1.13.0) or later. Check your version in About Shotbase.
 
 Use Shotbase from an agent running on your Mac to capture a window, edit an existing project, or review and share a recording. The plugin connects the local MCP and includes three skills.
 
@@ -139,6 +139,8 @@ Use the local Shotbase entry below in your client's MCP settings. Keep any exist
 ## Hermes Agent
 
 Install the portable plugin from this repository with `hermes plugins install Shotbase/shotbase-skills`. Review the requested access and enable the plugin in a local Mac session. The package uses Agent Plugins v1 with three skills and one stdio MCP server.
+
+By default, Hermes asks for approval before calling a Shotbase tool that can make changes, including publishing a capture or replacing the media at an existing share link.
 
 ## Access and privacy
 
