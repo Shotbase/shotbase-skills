@@ -136,6 +136,12 @@ Use the local Shotbase entry below in your client's MCP settings. Keep any exist
 }
 ```
 
+## Kiro
+
+Install Shotbase in `/Applications` and open it. [Add Shotbase to Kiro](https://kiro.dev/launch/mcp/add?name=shotbase&config=%7B%22command%22%3A%22%2FApplications%2FShotbase.app%2FContents%2FMacOS%2FShotbase%22%2C%22args%22%3A%5B%22--mcp%22%5D%2C%22disabled%22%3Afalse%2C%22autoApprove%22%3A%5B%5D%7D). Check the executable and the `--mcp` argument in Kiro’s confirmation dialog before you install. This configuration leaves automatic approvals empty.
+
+For manual setup, merge the `mcpServers` example above into `~/.kiro/settings/mcp.json`. Check the MCP Servers view and ask Kiro to list the available Shotbase frame presets.
+
 ## Hermes Agent
 
 Install the portable plugin from this repository with `hermes plugins install Shotbase/shotbase-skills`. Review the requested access and enable the plugin in a local Mac session. The package uses Agent Plugins v1 with three skills and one stdio MCP server.
@@ -147,3 +153,5 @@ By default, Hermes asks for approval before calling a Shotbase tool that can mak
 The local launcher runs the installed Shotbase executable with `--mcp` for the client session. The server requires a logged-in macOS desktop. The package does not download the Mac app, store credentials or add telemetry. The app supplies the tools at runtime, so the tools available depend on the installed build.
 
 Requested actions can list open windows, capture screen contents with macOS permission, read and change Shotbase projects, and write files to your Mac. Web Capture sends the supplied URL to a rendering service. Sharing uploads media to Shotbase using the app's signed-in account. Anyone with the link can view it. Check the destination account and preview the result before asking your agent to share or replace a capture.
+
+[Privacy policy](https://shotbase.com/privacy) · [Contact support](mailto:support@shotbase.com)
