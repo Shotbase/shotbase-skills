@@ -5,5 +5,14 @@
   "description": "Capture and edit macOS screenshots and recordings with the local Shotbase app.",
   "author": {
     "name": "Shotbase"
+  },
+  "extensions": {
+    "com.nousresearch.hermes": {
+      "servers": {
+        "shotbase": {
+          "trust": "untrusted"
+        }
+      }
+    }
   }
 }
