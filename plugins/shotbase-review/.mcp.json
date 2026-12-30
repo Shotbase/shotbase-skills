@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "shotbase": {
+      "type": "http",
+      "url": "https://app.shotbase.com/api/mcp"
+    }
+  }
+}

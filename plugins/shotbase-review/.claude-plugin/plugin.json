@@ -1,0 +1,13 @@
+{
+  "name": "shotbase-review",
+  "displayName": "Shotbase Review",
+  "version": "1.0.0",
+  "description": "Review shared Shotbase recordings, jump to a phrase in a transcript and draft timestamped feedback.",
+  "author": {
+    "name": "Shotbase",
+    "url": "https://shotbase.com"
+  },
+  "homepage": "https://shotbase.com/agents/claude",
+  "license": "Proprietary",
+  "privacyPolicyUrl": "https://shotbase.com/privacy"
+}
